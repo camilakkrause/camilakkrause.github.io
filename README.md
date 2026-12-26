@@ -27,3 +27,5 @@
 ## Explanations
 
 ⚡[Pump-Probe Spectroscopy](https://camilakkrause.github.io/transient_absorption) — interactive explanation for the pump-probe transient absorption spectroscopy (pt-br)
+
+🌡️ [Global Temperature](https://camilakkrause.github.io/global_temperature) — interactive 485-million-year reconstruction of Earth's global mean surface temperature and atmospheric CO₂, contrasting paleoclimate shifts with the speed of modern warming.
