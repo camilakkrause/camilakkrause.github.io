@@ -154,12 +154,12 @@ window.SITE_DATA = {
           {
             meta: "UFMS · 2019 — 2022 · CNPq Junior IC",
             title: "Grupo Minerva",
-            text: "Junior scientific research, science communication, and event organization group linked to UFMS. Worked on research projects, media production, and logistics, co-organizing outreach initiatives including <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021) and <em>IV Expedição Científica ao Pantanal</em> (2020)."
+            text: "Junior scientific research, science communication, and event organization group linked to UFMS. Worked on research projects, media production, and logistics, co-organizing outreach initiatives including <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021) and <em>IV &amp; V Expedição Científica ao Pantanal</em> (2020–2021)."
           },
           {
             meta: "2018 — 2020",
             title: "Science Fairs &amp; Exhibitions",
-            text: "Presented applied physics and sustainability projects at national and regional fairs including <strong>FEBIC</strong> (3rd Place Exact Sciences &amp; FEICTIN credential, 2020; 2019), <strong>FETECMS</strong> (3rd Place Exact Sciences &amp; V Expedição Científica ao Pantanal, 2020; 2018–2019), <strong>71ª SBPC</strong> (2019), <strong>16ª SNCT</strong> (2019), <strong>MOCC</strong> (4th Place 2018; monitor 2019), and <strong>MCTEA/MOCINN</strong> (2nd Place Engineering, 2018).",
+            text: "Presented applied physics and sustainability projects at national and regional fairs including <strong>FEBIC</strong> (3rd Place Exact Sciences &amp; FEICTIN credential, 2020; 2019), <strong>FETECMS</strong> (3rd Place Exact Sciences, 2020; 2018–2019), <strong>FBJC</strong> &amp; <strong>FECINTEC</strong> (finalist), <strong>71ª SBPC</strong> (2019), <strong>16ª SNCT</strong> (2019), <strong>MOCC</strong> (4th Place 2018; monitor 2019), and <strong>MCTEA/MOCINN</strong> (2nd Place Engineering, 2018). Also served as a science fair evaluator at <strong>FECIT-REME</strong> (2019).",
             full: true
           }
         ]
@@ -420,20 +420,22 @@ window.SITE_DATA = {
         { year: "2024 — 2026", text: "<strong>USP Winter Clothing Drive (Campanha USP do Agasalho)</strong> — Community outreach and logistics volunteer (EESC &amp; ICMC editions)." }
       ],
       preUni: {
-        title: "Pre-University Foundations (2015–2022)",
+        title: "Pre-University Foundations (2018–2022)",
         subtitle: "High school education, early scientific initiation, outreach, science fairs, and academic olympiads prior to entering IFSC–USP.",
         highSchoolTitle: "Education",
         highSchoolText: "<strong>Colégio Novaescola</strong> — High School, Campo Grande, MS (2019–2021).",
         commTitle: "Research, Communication &amp; Leadership",
         commItems: [
-          "<strong>Grupo Minerva (UFMS, 2019–2022):</strong> Junior research (CNPq Junior Scientific Initiation fellowship, X FETECMS, 2020–2021), science communication, media production, and event logistics. Co-organized <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021), <em>IV Expedição Científica ao Pantanal</em> (2020), and <em>1º Encontro de Iniciação Científica Júnior e Clubes de Ciências</em> (2019).",
+          "<strong>Grupo Minerva (UFMS, 2019–2022):</strong> Junior research (CNPq Junior Scientific Initiation fellowship, X FETECMS, 2020–2021), science communication, media production, and event logistics. Co-organized <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021), <em>IV &amp; V Expedição Científica ao Pantanal</em> (2020–2021), and <em>1º Encontro de Iniciação Científica Júnior e Clubes de Ciências</em> (2019).",
           "<strong>Zeer Pot Project (2020–2021):</strong> Diagnostic study of low-cost evaporative refrigeration thermodynamics; led to the 2021 publication in <em>Scientia Prima</em>.",
-          "<strong>Interact Club de Campo Grande Universidade (2019–2022):</strong> Vice-Presidency &amp; Projects Committee — social and community initiatives."
+          "<strong>Interact Club de Campo Grande Universidade (Rotary International, 2019–2022):</strong> Vice-Presidency &amp; Projects Committee — social projects, volunteering, public speaking, and leadership."
         ],
         fairsTitle: "Science Fairs",
         fairsItems: [
           "<strong>FEBIC (2020):</strong> 3rd Place in Exact Sciences · FEICTIN International Fair credential (also participated in 2019).",
-          "<strong>FETECMS (2020):</strong> 3rd Place in Exact Sciences · V Expedição Científica ao Pantanal (also 2018–2019).",
+          "<strong>FETECMS (2020):</strong> 3rd Place in Exact Sciences (also 2018–2019).",
+          "<strong>FBJC &amp; FECINTEC:</strong> Finalist in national and regional science fairs.",
+          "<strong>FECIT-REME (2019):</strong> Science fair evaluator.",
           "<strong>71ª Reunião Anual da SBPC &amp; 16ª SNCT (2019):</strong> Exhibited research projects.",
           "<strong>MOCC (2018–2019):</strong> 4th Place &amp; FEBIC credential (2018); event monitor &amp; coordination support (2019).",
           "<strong>MCTEA / MOCINN (2018):</strong> 2nd Place — Middle School Engineering."
@@ -450,8 +452,7 @@ window.SITE_DATA = {
           "<strong>OBA</strong> (Astronomy &amp; Astronautics): 3× Gold (2018, 2020, 2021).",
           "<strong>OBMEP</strong> (Mathematics): 1st Place State Honorable Mention (2022).",
           "<strong>OBQ</strong> (Chemistry): Honorable Mention (2021).",
-          "<strong>Canguru de Matemática Brasil:</strong> Bronze (2021); Hon. Mention (2018, 2020).",
-          "<strong>Matemática sem Fronteiras:</strong> National Gold (2015); National Silver &amp; State Gold (2019); National Bronze &amp; State Silver (2018)."
+          "<strong>Canguru de Matemática Brasil:</strong> Bronze (2021); Hon. Mention (2018, 2020)."
         ]
       }
     }
@@ -594,12 +595,12 @@ window.SITE_DATA = {
           {
             meta: "UFMS · 2019 — 2022 · IC Júnior CNPq",
             title: "Grupo Minerva",
-            text: "Grupo de iniciação científica júnior, divulgação científica e organização de eventos vinculado à UFMS. Atuação em pesquisa, comunicação e logística, co-organizando iniciativas como <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021) e a <em>IV Expedição Científica ao Pantanal</em> (2020)."
+            text: "Grupo de iniciação científica júnior, divulgação científica e organização de eventos vinculado à UFMS. Atuação em pesquisa, comunicação e logística, co-organizando iniciativas como <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021) e <em>IV e V Expedição Científica ao Pantanal</em> (2020–2021)."
           },
           {
             meta: "2018 — 2020",
             title: "Feiras &amp; Mostras Científicas",
-            text: "Apresentação de projetos de física aplicada e sustentabilidade em feiras nacionais e regionais, incluindo <strong>FEBIC</strong> (3º Lugar em Ciências Exatas e credencial FEICTIN, 2020; 2019), <strong>FETECMS</strong> (3º Lugar em Ciências Exatas e V Expedição Científica ao Pantanal, 2020; 2018–2019), <strong>71ª SBPC</strong> (2019), <strong>16ª SNCT</strong> (2019), <strong>MOCC</strong> (4º Lugar em 2018; monitoria em 2019) e <strong>MCTEA/MOCINN</strong> (2º Lugar em Engenharia, 2018).",
+            text: "Apresentação de projetos de física aplicada e sustentabilidade em feiras nacionais e regionais, incluindo <strong>FEBIC</strong> (3º Lugar em Ciências Exatas e credencial FEICTIN, 2020; 2019), <strong>FETECMS</strong> (3º Lugar em Ciências Exatas, 2020; 2018–2019), <strong>FBJC</strong> e <strong>FECINTEC</strong> (finalista), <strong>71ª SBPC</strong> (2019), <strong>16ª SNCT</strong> (2019), <strong>MOCC</strong> (4º Lugar em 2018; monitoria em 2019) e <strong>MCTEA/MOCINN</strong> (2º Lugar em Engenharia, 2018). Também atuou como avaliadora na <strong>FECIT-REME</strong> (2019).",
             full: true
           }
         ]
@@ -860,20 +861,22 @@ window.SITE_DATA = {
         { year: "2024 — 2026", text: "<strong>Campanha USP do Agasalho</strong> — Atuação voluntária em extensão e logística (edições EESC e ICMC)." }
       ],
       preUni: {
-        title: "Formação Pré-Universitária (2015–2022)",
+        title: "Formação Pré-Universitária (2018–2022)",
         subtitle: "Ensino médio, iniciação científica júnior, divulgação científica, feiras de ciências e olimpíadas acadêmicas anteriores ao ingresso no IFSC–USP.",
         highSchoolTitle: "Ensino Médio",
         highSchoolText: "<strong>Colégio Novaescola</strong> — Ensino Médio, Campo Grande, MS (2019–2021).",
         commTitle: "Pesquisa, Divulgação &amp; Liderança",
         commItems: [
-          "<strong>Grupo Minerva (UFMS, 2019–2022):</strong> Iniciação científica júnior (bolsa de IC Júnior pelo CNPq, X FETECMS, 2020–2021), comunicação científica, produção de mídia e logística de eventos. Co-organizou <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021), <em>IV Expedição Científica ao Pantanal</em> (2020) e <em>1º Encontro de Iniciação Científica Júnior e Clubes de Ciências</em> (2019).",
+          "<strong>Grupo Minerva (UFMS, 2019–2022):</strong> Iniciação científica júnior (bolsa de IC Júnior pelo CNPq, X FETECMS, 2020–2021), comunicação científica, produção de mídia e logística de eventos. Co-organizou <em>Cunhantaí: Meninas na Ciência e Tecnologia</em> (2021), <em>IV e V Expedição Científica ao Pantanal</em> (2020–2021) e <em>1º Encontro de Iniciação Científica Júnior e Clubes de Ciências</em> (2019).",
           "<strong>Projeto Zeer Pot (2020–2021):</strong> Estudo diagnóstico da termodinâmica de refrigeração evaporativa de baixo custo; resultou na publicação de 2021 na revista <em>Scientia Prima</em>.",
-          "<strong>Interact Club de Campo Grande Universidade (2019–2022):</strong> Vice-presidência e Comissão de Projetos — iniciativas sociais e comunitárias."
+          "<strong>Interact Club de Campo Grande Universidade (Rotary International, 2019–2022):</strong> Vice-presidência e Comissão de Projetos — projetos sociais, voluntariado, oratória e liderança."
         ],
         fairsTitle: "Feiras de Ciências",
         fairsItems: [
           "<strong>FEBIC (2020):</strong> 3º Lugar em Ciências Exatas · Credencial para a FEICTIN (participação também em 2019).",
-          "<strong>FETECMS (2020):</strong> 3º Lugar em Ciências Exatas · V Expedição Científica ao Pantanal (também 2018–2019).",
+          "<strong>FETECMS (2020):</strong> 3º Lugar em Ciências Exatas (também 2018–2019).",
+          "<strong>FBJC e FECINTEC:</strong> Finalista em feiras científicas nacional e regional.",
+          "<strong>FECIT-REME (2019):</strong> Avaliadora de projetos científicos.",
           "<strong>71ª Reunião Anual da SBPC e 16ª SNCT (2019):</strong> Exposição de projetos científicos.",
           "<strong>MOCC (2018–2019):</strong> 4º Lugar e credencial FEBIC (2018); monitoria e apoio à coordenação (2019).",
           "<strong>MCTEA / MOCINN (2018):</strong> 2º Lugar — Fundamental, Engenharia."
@@ -890,8 +893,7 @@ window.SITE_DATA = {
           "<strong>OBA</strong> (Astronomia e Astronáutica): 3× Ouro (2018, 2020, 2021).",
           "<strong>OBMEP</strong> (Matemática): Menção Honrosa — 1º Lugar Estadual (2022).",
           "<strong>OBQ</strong> (Química): Menção Honrosa (2021).",
-          "<strong>Canguru de Matemática Brasil:</strong> Bronze (2021); Honra ao Mérito (2018, 2020).",
-          "<strong>Matemática sem Fronteiras:</strong> Ouro Nacional (2015); Prata Nacional e Ouro Estadual (2019); Bronze Nacional e Prata Estadual (2018)."
+          "<strong>Canguru de Matemática Brasil:</strong> Bronze (2021); Honra ao Mérito (2018, 2020)."
         ]
       }
     }
