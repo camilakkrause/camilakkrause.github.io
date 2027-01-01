@@ -1074,6 +1074,152 @@ a {
   transform: translate(2px, -2px);
 }
 
+/* Hidden Easter Egg: Fred, the spherical cow */
+.playground-intro-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.fred-anchor {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+}
+
+.fred-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fred-btn.is-orb {
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle at 34% 28%, #ffffff 0%, #f1f3f8 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 8px rgba(20, 24, 33, 0.08);
+}
+
+[data-theme="dark"] .fred-btn.is-orb {
+  background: radial-gradient(circle at 34% 28%, #ffffff 0%, #e7ebf2 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.14);
+}
+
+.fred-btn.is-orb:hover {
+  transform: scale(1.12);
+}
+
+.fred-btn.is-fred {
+  width: 54px;
+  height: 54px;
+  animation: fredPop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.fred-btn.is-fred:hover {
+  transform: scale(1.06);
+}
+
+.fred-btn.is-gone {
+  width: 54px;
+  height: 54px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.fred-btn svg,
+.fred-bouncer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fred-popup {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0.52rem 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: var(--shadow-soft);
+  animation: fredBubbleIn 0.28s ease;
+  z-index: 10;
+}
+
+.fred-popup::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.fred-bouncer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  z-index: 90;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  will-change: transform;
+  user-select: none;
+  filter: drop-shadow(0 8px 14px rgba(20, 24, 33, 0.16));
+}
+
+@keyframes fredPop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+  65% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fredBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
 /* ==========================================================================
    CV TAB
    ========================================================================== */
@@ -1286,6 +1432,28 @@ a {
 
   .github-cta {
     padding: 1.35rem 1.25rem;
+  }
+
+  .fred-popup {
+    left: auto;
+    right: 0;
+    top: calc(100% + 10px);
+    transform: none;
+    white-space: normal;
+    width: max-content;
+    max-width: min(210px, 70vw);
+    animation: none;
+  }
+
+  .fred-popup::after {
+    left: auto;
+    right: 22px;
+    top: -6px;
+    transform: rotate(45deg);
+    border-bottom: none;
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+    border-right: 1px solid var(--border-strong);
   }
 }
 

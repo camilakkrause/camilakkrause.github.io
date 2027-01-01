@@ -220,6 +220,8 @@ window.SITE_DATA = {
     playground: {
       title: "Ideas &amp; <em>Playground</em>",
       subtitle: "A collection of interactive explanations, visual intuition games, and small browser utilities — adaptations of personal Python projects to HTML with the help of AI.",
+      fredPopup: "This is Fred, our spherical cow mascot.",
+      fredAria: "Mysterious white circle",
       filters: [
         { id: "all", label: "All" },
         { id: "explanations", label: "Explanations" },
@@ -658,6 +660,8 @@ window.SITE_DATA = {
     playground: {
       title: "Ideias &amp; <em>Experimentos</em>",
       subtitle: "Uma coleção de explicações interativas, jogos de intuição visual e pequenos utilitários no navegador — adaptações de projetos pessoais em Python para HTML com auxílio de IA.",
+      fredPopup: "Este é o Fred, nosso mascote vaca esférica.",
+      fredAria: "Círculo branco misterioso",
       filters: [
         { id: "all", label: "Todos" },
         { id: "explanations", label: "Explicações" },

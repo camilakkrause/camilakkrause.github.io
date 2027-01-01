@@ -13,7 +13,8 @@
     lang: readStorage("ckk_lang", "en"),
     theme: readStorage("ckk_theme", "light"),
     tab: readTabFromHash(),
-    pgFilter: "all"
+    pgFilter: "all",
+    fred: "hidden"
   };
 
   if (state.lang !== "en" && state.lang !== "pt") state.lang = "en";
@@ -21,6 +22,55 @@
 
   let waveRAF = null;
   let waveCleanup = null;
+  let fredRAF = null;
+  let fredEl = null;
+
+  const FRED_SVG = `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="fredBodyGrad" cx="35%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="72%" stop-color="#F6F7FA"/>
+          <stop offset="100%" stop-color="#DFE4EC"/>
+        </radialGradient>
+        <clipPath id="fredClip">
+          <circle cx="50" cy="52" r="36"/>
+        </clipPath>
+      </defs>
+      <!-- Horns -->
+      <path d="M31 24 C25 14 27 8 34 11 C36 16 38 19 40 22 Z" fill="#E8D7B9" stroke="#C6B18E" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M69 24 C75 14 73 8 66 11 C64 16 62 19 60 22 Z" fill="#E8D7B9" stroke="#C6B18E" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Floppy ears -->
+      <ellipse cx="16" cy="40" rx="9" ry="5.5" transform="rotate(-24 16 40)" fill="#F3F5F8" stroke="#D1D7E2" stroke-width="1.5"/>
+      <ellipse cx="16" cy="40" rx="5.5" ry="2.8" transform="rotate(-24 16 40)" fill="#F5A9B8" opacity="0.65"/>
+      <ellipse cx="84" cy="40" rx="9" ry="5.5" transform="rotate(24 84 40)" fill="#F3F5F8" stroke="#D1D7E2" stroke-width="1.5"/>
+      <ellipse cx="84" cy="40" rx="5.5" ry="2.8" transform="rotate(24 84 40)" fill="#F5A9B8" opacity="0.65"/>
+      <!-- Tiny hooves -->
+      <ellipse cx="38" cy="87" rx="5.5" ry="4" fill="#323846"/>
+      <ellipse cx="62" cy="87" rx="5.5" ry="4" fill="#323846"/>
+      <!-- Spherical body -->
+      <circle cx="50" cy="52" r="36" fill="url(#fredBodyGrad)" stroke="#CBD2DF" stroke-width="1.8"/>
+      <!-- Cow spots clipped to sphere -->
+      <g clip-path="url(#fredClip)" fill="#242936">
+        <path d="M12 52 C22 46 31 54 27 66 C23 75 12 72 10 62 Z"/>
+        <path d="M68 20 C80 22 88 33 82 42 C76 47 64 41 64 31 C64 25 65 21 68 20 Z"/>
+        <ellipse cx="76" cy="70" rx="11" ry="8" transform="rotate(-20 76 70)"/>
+        <ellipse cx="44" cy="24" rx="7.5" ry="4.8" transform="rotate(-12 44 24)"/>
+      </g>
+      <!-- Eyes -->
+      <circle cx="38" cy="46" r="3.4" fill="#181C24"/>
+      <circle cx="62" cy="46" r="3.4" fill="#181C24"/>
+      <circle cx="37" cy="44.8" r="1.1" fill="#FFFFFF"/>
+      <circle cx="61" cy="44.8" r="1.1" fill="#FFFFFF"/>
+      <!-- Pink muzzle -->
+      <ellipse cx="50" cy="60" rx="14.5" ry="10.2" fill="#F5A9B8" stroke="#E08FA0" stroke-width="1.3"/>
+      <ellipse cx="44.5" cy="58.5" rx="1.9" ry="2.5" fill="#9E5666"/>
+      <ellipse cx="55.5" cy="58.5" rx="1.9" ry="2.5" fill="#9E5666"/>
+      <path d="M45.5 64.5 Q50 68.2 54.5 64.5" fill="none" stroke="#9E5666" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Specular puff highlight -->
+      <ellipse cx="36" cy="30" rx="8" ry="4" transform="rotate(-28 36 30)" fill="#FFFFFF" opacity="0.65"/>
+    </svg>
+  `;
 
   const appEl = document.getElementById("app");
   const navEl = document.getElementById("tabNav");
@@ -301,7 +351,19 @@
       <div class="view-panel">
         <div class="page-header">
           <h1 class="page-title">${pg.title}</h1>
-          <p class="page-subtitle">${pg.subtitle}</p>
+          <div class="playground-intro-row">
+            <p class="page-subtitle">${pg.subtitle}</p>
+            <div class="fred-anchor" id="fredAnchor">
+              ${
+                state.fred === "revealed"
+                  ? `<div class="fred-popup" role="status">${pg.fredPopup}</div>
+                     <button class="fred-btn is-fred" id="fredBtn" type="button" aria-label="Fred">${FRED_SVG}</button>`
+                  : state.fred === "bouncing"
+                  ? `<button class="fred-btn is-gone" id="fredBtn" type="button" aria-hidden="true" tabindex="-1"></button>`
+                  : `<button class="fred-btn is-orb" id="fredBtn" type="button" aria-label="${pg.fredAria}"></button>`
+              }
+            </div>
+          </div>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter experiments by category">
@@ -626,6 +688,122 @@
     };
   }
 
+  function stopFred() {
+    if (fredRAF !== null) {
+      cancelAnimationFrame(fredRAF);
+      fredRAF = null;
+    }
+    if (fredEl) {
+      fredEl.remove();
+      fredEl = null;
+    }
+    state.fred = "hidden";
+  }
+
+  function launchFred(startRect) {
+    stopFred();
+    state.fred = "bouncing";
+
+    const btn = document.createElement("button");
+    btn.className = "fred-bouncer";
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Fred");
+    btn.innerHTML = FRED_SVG;
+    document.body.appendChild(btn);
+    fredEl = btn;
+
+    const size = 64;
+    let x = startRect.left + (startRect.width - size) / 2;
+    let y = startRect.top + (startRect.height - size) / 2;
+    let vx = -310 - Math.random() * 140;
+    let vy = -260 - Math.random() * 90;
+    let angle = 0;
+    let vr = -220;
+
+    // Puffy squash & stretch spring state
+    let sx = 1.24;
+    let sy = 0.78;
+    let svx = 0;
+    let svy = 0;
+
+    const gravity = 980;
+    const floorBounce = 0.86;
+    const wallBounce = 0.92;
+    let lastTime = performance.now();
+
+    function squash(ix, iy) {
+      sx = ix;
+      sy = iy;
+      svx = 0;
+      svy = 0;
+    }
+
+    btn.addEventListener("click", () => {
+      vx = (Math.random() > 0.5 ? 1 : -1) * (240 + Math.random() * 240);
+      vy = -520 - Math.random() * 160;
+      vr = (Math.random() - 0.5) * 620;
+      squash(0.74, 1.3);
+    });
+
+    function step(now) {
+      if (!fredEl) return;
+      const dt = Math.min(0.032, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      vy += gravity * dt;
+      vx *= Math.pow(0.992, dt * 60);
+      x += vx * dt;
+      y += vy * dt;
+      angle += vr * dt;
+
+      const maxX = Math.max(0, window.innerWidth - size);
+      const maxY = Math.max(0, window.innerHeight - size);
+
+      if (x <= 0) {
+        x = 0;
+        vx = Math.abs(vx) * wallBounce;
+        vr = -vr * 0.82 + vy * 0.25;
+        squash(0.76, 1.26);
+      } else if (x >= maxX) {
+        x = maxX;
+        vx = -Math.abs(vx) * wallBounce;
+        vr = -vr * 0.82 - vy * 0.25;
+        squash(0.76, 1.26);
+      }
+
+      if (y <= 0) {
+        y = 0;
+        vy = Math.abs(vy) * wallBounce;
+        squash(1.26, 0.76);
+      } else if (y >= maxY) {
+        y = maxY;
+        if (Math.abs(vy) < 150) {
+          vy = -420 - Math.random() * 120;
+          vx += (Math.random() - 0.5) * 180;
+          vr = vx * 0.9;
+        } else {
+          vy = -Math.abs(vy) * floorBounce;
+          vr = vx * 0.85;
+        }
+        squash(1.32, 0.72);
+      }
+
+      // Recover squash-and-stretch with damped spring
+      const k = 220;
+      const damp = 14;
+      svx += ((1 - sx) * k - svx * damp) * dt;
+      svy += ((1 - sy) * k - svy * damp) * dt;
+      sx += svx * dt;
+      sy += svy * dt;
+
+      btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) rotate(${angle.toFixed(1)}deg)`;
+      fredRAF = requestAnimationFrame(step);
+    }
+
+    btn.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    fredRAF = requestAnimationFrame(step);
+  }
+
   function bindViewEvents(t) {
     appEl.querySelectorAll("[data-goto]").forEach((btn) => {
       btn.addEventListener("click", () => setTab(btn.dataset.goto, true));
@@ -637,6 +815,24 @@
         render();
       });
     });
+
+    const fredBtn = document.getElementById("fredBtn");
+    if (fredBtn) {
+      fredBtn.addEventListener("click", () => {
+        if (state.fred === "hidden") {
+          state.fred = "revealed";
+          render();
+        } else if (state.fred === "revealed") {
+          const rect = fredBtn.getBoundingClientRect();
+          state.fred = "bouncing";
+          const anchor = document.getElementById("fredAnchor");
+          if (anchor) {
+            anchor.innerHTML = `<button class="fred-btn is-gone" id="fredBtn" type="button" aria-hidden="true" tabindex="-1"></button>`;
+          }
+          launchFred(rect);
+        }
+      });
+    }
 
     appEl.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -681,6 +877,9 @@
     renderNav(t);
 
     stopWave();
+    if (state.tab !== "playground") {
+      stopFred();
+    }
 
     switch (state.tab) {
       case "research":
@@ -724,6 +923,23 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.fred === "bouncing") {
+      stopFred();
+      if (state.tab === "playground") render();
+    }
+  });
+
+  // DevTools console easter egg
+  console.log(
+    "%cHey, looks like you're an advanced user 👀",
+    "font-family: Georgia, serif; font-size: 16px; font-weight: bold; color: #3B4CCA; padding: 6px 0 2px;"
+  );
+  console.log(
+    "%cNothing fancy under the hood — just plain HTML, CSS, and JS.\n(Psst: there's a quiet little white circle in the Playground.)",
+    "font-family: monospace; font-size: 12px; color: #586174; line-height: 1.6;"
+  );
 
   // Boot
   setTheme(state.theme);
