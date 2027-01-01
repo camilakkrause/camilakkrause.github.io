@@ -369,19 +369,13 @@ window.SITE_DATA = {
           tag: "CNPq"
         }
       ],
-      publicationsTitle: "Theses &amp; Publications",
+      publicationsTitle: "Undergraduate Thesis",
       publications: [
         {
           year: "2026",
           title: "Molecular probes for the characterization of solvent thermal expansion",
           desc: "Krause, C. K.; De Boni, L. (Advisor). Undergraduate Thesis (B.Sc. in Physics) — Instituto de Física de São Carlos, University of São Paulo.",
           tag: "B.Sc. Thesis"
-        },
-        {
-          year: "2021",
-          title: "Análise Diagnóstica do Sistema Zeer Pot para o Aprimoramento da Eficácia de Evaporação",
-          desc: "Krause, C. K.; Martins, W. S. <em>Scientia Prima</em>, v. 7, p. 90, 2021. (Pre-university research publication.)",
-          tag: "Journal"
         }
       ],
       presentationsTitle: "Conference Presentations &amp; Symposia",
@@ -810,19 +804,13 @@ window.SITE_DATA = {
           tag: "CNPq"
         }
       ],
-      publicationsTitle: "TCC &amp; Publicações",
+      publicationsTitle: "Trabalho de Conclusão de Curso",
       publications: [
         {
           year: "2026",
           title: "Molecular probes for the characterization of solvent thermal expansion",
           desc: "Krause, C. K.; De Boni, L. (Orientador). Trabalho de Conclusão de Curso (Bacharelado em Física) — Instituto de Física de São Carlos, Universidade de São Paulo.",
           tag: "TCC"
-        },
-        {
-          year: "2021",
-          title: "Análise Diagnóstica do Sistema Zeer Pot para o Aprimoramento da Eficácia de Evaporação",
-          desc: "Krause, C. K.; Martins, W. S. <em>Scientia Prima</em>, v. 7, p. 90, 2021. (Publicação de pesquisa pré-universitária.)",
-          tag: "Artigo"
         }
       ],
       presentationsTitle: "Apresentações em Congressos &amp; Simpósios",
