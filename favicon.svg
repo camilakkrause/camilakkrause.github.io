@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect x="2" y="2" width="96" height="96" rx="22" fill="#141821" stroke="#2B3347" stroke-width="2" />
+  <!-- Incoming white beam -->
+  <line x1="10" y1="58" x2="32.5" y2="50.5" stroke="#EFF2F7" stroke-width="4.6" stroke-linecap="round" />
+  <!-- Dispersed emerging rays -->
+  <line x1="55.8" y1="46" x2="90" y2="40" stroke="#5BCEFA" stroke-width="4.6" stroke-linecap="round" />
+  <line x1="58" y1="50.8" x2="90" y2="51" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" />
+  <line x1="60.2" y1="55.6" x2="90" y2="62" stroke="#F5A9B8" stroke-width="4.6" stroke-linecap="round" />
+  <!-- Optical prism -->
+  <path d="M45 23 L22 72 L68 72 Z" fill="rgba(255,255,255,0.08)" stroke="#EFF2F7" stroke-width="4.2" stroke-linejoin="round" />
+</svg>
