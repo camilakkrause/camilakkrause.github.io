@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camila Kleinschmitt Krause — Physics &amp; Photonics</title>
+  <meta name="description" content="Personal website of Camila Kleinschmitt Krause — Physics and Photonics researcher at IFSC–USP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("ckk_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedLang = localStorage.getItem("ckk_lang");
+        if (savedLang === "pt" || savedLang === "en") {
+          document.documentElement.lang = savedLang;
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dispersion-bar" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-route="home">
+        Camila <em>Krause</em>
+      </a>
+
+      <nav class="tab-nav" id="tabNav" aria-label="Main navigation"></nav>
+
+      <div class="header-controls">
+        <button class="ctrl-btn mono" id="langToggle" type="button" aria-label="Switch language">PT</button>
+        <button class="ctrl-btn theme-btn" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span class="footer-name">Camila Kleinschmitt Krause</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-loc" id="footerLoc">São Carlos, Brazil</span>
+      </div>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
