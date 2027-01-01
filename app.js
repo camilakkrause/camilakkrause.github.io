@@ -9,15 +9,20 @@
   const DATA = window.SITE_DATA;
   const VALID_TABS = ["home", "research", "projects", "playground", "cv"];
 
+  function detectBrowserLang() {
+    const raw = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    return /^pt\b/i.test(raw) ? "pt" : "en";
+  }
+
   const state = {
-    lang: readStorage("ckk_lang", "en"),
+    lang: readStorage("ckk_lang", detectBrowserLang()),
     theme: readStorage("ckk_theme", "light"),
     tab: readTabFromHash(),
     pgFilter: "all",
     fred: "hidden"
   };
 
-  if (state.lang !== "en" && state.lang !== "pt") state.lang = "en";
+  if (state.lang !== "en" && state.lang !== "pt") state.lang = detectBrowserLang();
   if (state.theme !== "light" && state.theme !== "dark") state.theme = "light";
 
   let waveRAF = null;
@@ -943,6 +948,7 @@
 
   // Boot
   setTheme(state.theme);
+  document.documentElement.lang = state.lang;
   langToggle.textContent = state.lang === "en" ? "PT" : "EN";
   render();
 })();

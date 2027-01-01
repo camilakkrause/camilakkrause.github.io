@@ -31,6 +31,9 @@
         var savedLang = localStorage.getItem("ckk_lang");
         if (savedLang === "pt" || savedLang === "en") {
           document.documentElement.lang = savedLang;
+        } else {
+          var browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+          document.documentElement.lang = /^pt\b/i.test(browserLang) ? "pt" : "en";
         }
       } catch (e) {}
     })();
